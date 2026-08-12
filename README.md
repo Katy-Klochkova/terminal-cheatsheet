@@ -4,7 +4,7 @@
 
 > Сделано для тех, кто боится терминала и Git перед техсобесом — особенно для начинающих Python-разработчиков и ИИ-фрилансеров.
 
-🔗 **Живая страница:** `https://katy_klochkova.github.io/terminal-cheatsheet/`
+🔗 **Живая страница:** `https://katy-klochkova.github.io/terminal-cheatsheet/`
 
 ---
 
@@ -46,7 +46,7 @@ git init
 git add shpargalki.html README.md
 git commit -m "Шпаргалка: терминал и Git для собеса"
 git branch -M main
-git remote add origin https://github.com/Katy_Klochkova/terminal-cheatsheet.git
+git remote add origin https://github.com/Katy-Klochkova/terminal-cheatsheet.git
 git push -u origin main
 
 # 3. Settings → Pages → Branch: main / root → Save
@@ -55,7 +55,7 @@ git push -u origin main
 
 ## Автор
 
-Екатерина Клочкова — [GitHub](https://github.com/Katy_Klochkova)
+Екатерина Клочкова — [GitHub](https://github.com/Katy-Klochkova)
 
 10+ лет в B2B-продажах, сейчас осваиваю Python и ИИ-автоматизацию. Шпаргалка собрана для собственной подготовки к собеседованию — делюсь, вдруг поможет ещё кому-то.
 
