@@ -10,7 +10,7 @@
 
 ## Что внутри
 
-Один HTML-файл (`shpargalki.html`), 6 вкладок:
+Один HTML-файл (`index.html`), 6 вкладок:
 
 | Вкладка | Что покрывает |
 |---|---|
@@ -35,7 +35,7 @@
 
 ## Как запустить локально
 
-Просто открой `shpargalki.html` в браузере. Двойной клик — работает.
+Просто открой `index.html` в браузере. Двойной клик — работает.
 
 ## Как разместить у себя (GitHub Pages)
 
@@ -43,7 +43,7 @@
 # 1. Создай публичный репозиторий terminal-cheatsheet на GitHub
 # 2. Залей файлы:
 git init
-git add shpargalki.html README.md
+git add index.html README.md
 git commit -m "Шпаргалка: терминал и Git для собеса"
 git branch -M main
 git remote add origin https://github.com/Katy-Klochkova/terminal-cheatsheet.git
