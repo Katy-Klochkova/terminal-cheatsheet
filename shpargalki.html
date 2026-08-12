@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Терминал и Git без слабых мест — шпаргалка к собеседованию</title>
+  <meta name="description" content="Шпаргалка по CMD, Git, bash/Git Bash, PowerShell, SSH и Python-окружению для подготовки к собеседованию. Команды с пояснениями, фриланс-сценарии, кнопки копирования." />
+  <meta name="author" content="Екатерина Клочкова" />
+
+  <!-- Open Graph: превью при шеринге в Telegram/LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Терминал и Git без слабых мест — шпаргалка к собеседованию" />
+  <meta property="og:description" content="CMD, Git, bash, PowerShell, SSH и Python в одном месте. Команды с пояснениями и кнопками копирования." />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://katy_klochkova.github.io/terminal-cheatsheet/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5; --surface: #ffffff; --surface-soft: #f3efe9;
+      --text: #1f1f1f; --text-muted: #6e6a63;
+      --accent: #a77b5a; --accent-soft: #c9a98c; --accent-2: #5a7a6c;
+      --warn: #c47b3a; --warn-soft: #fbeee0;
+      --ok: #5a7a6c; --ok-soft: #e8efe9;
+      --border: rgba(31, 31, 31, 0.08);
+      --radius: 16px; --shadow: 0 24px 80px rgba(31, 31, 31, 0.08);
+      --code-bg: #1f1f1f; --code-text: #f3efe9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    header { position: sticky; top: 0; z-index: 100; background: rgba(250, 248, 245, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 12px; }
+    .logo { font-weight: 700; font-size: 15px; letter-spacing: -0.4px; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .header-brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .author-link { font-size: 12.5px; color: #e07a2b; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+    .author-link:hover { color: #b85d18; text-decoration: underline; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; transition: all 0.2s; white-space: nowrap; }
+    .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .tab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+    .subnav { padding: 10px 24px; max-width: 920px; margin: 0 auto; font-size: 12.5px; display: flex; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border); }
+    .subnav a { color: #e07a2b; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+    .subnav a:hover { color: #b85d18; text-decoration: underline; }
+
+    .hero { padding: 52px 0 36px; }
+    .hero-label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--surface-soft); color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -1.2px; margin: 0 0 16px; }
+    h1 span { color: var(--accent); }
+    .hero p { font-size: 17px; color: var(--text-muted); max-width: 660px; margin: 0; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 25px; font-weight: 700; letter-spacing: -0.6px; margin: 0 0 8px; }
+    .section-tag { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+    .lead { font-size: 16px; color: var(--text-muted); margin: 0 0 22px; max-width: 700px; }
+    h3 { font-size: 18px; font-weight: 650; margin: 24px 0 10px; letter-spacing: -0.2px; }
+    p { margin: 0 0 14px; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; background: var(--surface-soft); padding: 2px 6px; border-radius: 6px; color: var(--accent); }
+
+    .code-block { position: relative; background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: 16px 56px 16px 20px; margin: 12px 0 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; }
+    .code-block pre { margin: 0; white-space: pre; }
+    .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.08); color: var(--code-text); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .copy-btn.copied { background: var(--ok); border-color: var(--ok); }
+    .code-comment { color: #8a8a85; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14.5px; }
+    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    td code { background: transparent; color: var(--accent); padding: 0; }
+    tr:hover { background: var(--surface-soft); }
+
+    .callout { border-radius: 12px; padding: 15px 18px; margin: 14px 0; border-left: 4px solid; }
+    .callout.warn { background: var(--warn-soft); border-color: var(--warn); }
+    .callout.ok { background: var(--ok-soft); border-color: var(--ok); }
+    .callout.info { background: var(--surface-soft); border-color: var(--accent); }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .callout p { margin: 0; font-size: 14.5px; color: var(--text); }
+
+    .top-btn { position: fixed; bottom: 24px; right: 24px; z-index: 99; width: 44px; height: 44px; border-radius: 50%; background: var(--text); color: var(--bg); border: none; cursor: pointer; font-size: 18px; box-shadow: var(--shadow); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .top-btn.visible { opacity: 1; pointer-events: auto; }
+    .top-btn:hover { background: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 26px; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .code-block { padding-right: 48px; font-size: 12.5px; }
+      table { font-size: 12.5px; }
+      th, td { padding: 9px 8px; }
+      .subnav { font-size: 11.5px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="logo">Шпаргалки<span>·</span>собес</div>
+          <a class="author-link" href="https://github.com/Katy_Klochkova/terminal-cheatsheet" target="_blank" rel="noopener">Екатерина Клочкова · GitHub →</a>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="cmd">CMD</button>
+          <button class="tab" data-tab="git">Git</button>
+          <button class="tab" data-tab="bash">bash</button>
+          <button class="tab" data-tab="pwsh">PowerShell</button>
+          <button class="tab" data-tab="ssh">SSH</button>
+          <button class="tab" data-tab="py">Python</button>
+        </div>
+      </div>
+    </div>
+    <div class="subnav" id="subnav"></div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-label">Красная зона · подготовка к собеседованию</div>
+      <h1>Терминал и <span>Git</span> — без слабых мест</h1>
+      <p>CMD, Git, bash/Git Bash, PowerShell, SSH и Python-окружение — то, на чём «садятся в лужу» на техсобесе. С пояснениями и фриланс-сценариями. Каждую команду можно скопировать кнопкой.</p>
+    </div>
+  </section>
+
+  <!-- ============ CMD ============ -->
+  <div class="panel active" id="panel-cmd">
+    <section id="cmd-obschie"><div class="container">
+      <div class="section-tag">// cmd · общие</div>
+      <h2>Общие команды CMD</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>help</code></td><td>Список всех команд</td><td><code>help</code></td></tr>
+        <tr><td><code>cls</code></td><td>Очищает экран</td><td><code>cls</code></td></tr>
+        <tr><td><code>exit</code></td><td>Закрывает CMD</td><td><code>exit</code></td></tr>
+        <tr><td><code>echo</code></td><td>Вывод сообщения</td><td><code>echo Hello, World!</code></td></tr>
+        <tr><td><code>ver</code></td><td>Версия Windows</td><td><code>ver</code></td></tr>
+        <tr><td><code>title</code></td><td>Заголовок окна</td><td><code>title Моя Командная Строка</code></td></tr>
+        <tr><td><code>pause</code></td><td>Пауза до нажатия клавиши</td><td><code>pause</code></td></tr>
+        <tr><td><code>tasklist</code></td><td>Список процессов с PID</td><td><code>tasklist</code></td></tr>
+        <tr><td><code>fc</code></td><td>Сравнение файлов</td><td><code>fc file1.txt file2.txt</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="cmd-set"><div class="container">
+      <div class="section-tag">// cmd · сеть</div>
+      <h2>Сетевые команды</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>ping</code></td><td>Проверка связи</td><td><code>ping google.com</code></td></tr>
+        <tr><td><code>ipconfig</code></td><td>Конфигурация сети</td><td><code>ipconfig</code></td></tr>
+        <tr><td><code>netstat</code></td><td>Активные соединения/порты</td><td><code>netstat -an</code></td></tr>
+        <tr><td><code>tracert</code></td><td>Трассировка маршрута</td><td><code>tracert yandex.ru</code></td></tr>
+        <tr><td><code>nslookup</code></td><td>Информация о DNS</td><td><code>nslookup example.com</code></td></tr>
+        <tr><td><code>arp</code></td><td>Записи ARP (IP↔MAC)</td><td><code>arp -a</code></td></tr>
+        <tr><td><code>route</code></td><td>Таблица маршрутизации</td><td><code>route print</code></td></tr>
+        <tr><td><code>netsh</code></td><td>Настройка сети</td><td><code>netsh wlan show profiles</code></td></tr>
+        <tr><td><code>getmac</code></td><td>MAC-адреса</td><td><code>getmac</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="cmd-proc"><div class="container">
+      <div class="section-tag">// cmd · процессы</div>
+      <h2>Управление процессами</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>sc</code></td><td>Управление службами</td><td><code>sc start servicename</code></td></tr>
+        <tr><td><code>schtasks</code></td><td>Планировщик задач</td><td><code>schtasks /create /tn "Задача" /tr notepad.exe /sc once /st 12:00</code></td></tr>
+        <tr><td><code>start</code></td><td>Запуск в новом окне</td><td><code>start notepad</code></td></tr>
+        <tr><td><code>shutdown</code></td><td>Выключение/перезагрузка</td><td><code>shutdown /s /f /t 0</code></td></tr>
+        <tr><td><code>systeminfo</code></td><td>Информация о системе</td><td><code>systeminfo</code></td></tr>
+        <tr><td><code>taskkill</code></td><td>Завершение процесса</td><td><code>taskkill /F /PID 1234</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="cmd-fs"><div class="container">
+      <div class="section-tag">// cmd · файлы</div>
+      <h2>Файловая система</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>dir</code></td><td>Список файлов/папок</td><td><code>dir C:\Windows</code></td></tr>
+        <tr><td><code>cd</code></td><td>Смена каталога</td><td><code>cd C:\Users</code></td></tr>
+        <tr><td><code>md</code></td><td>Создать папку</td><td><code>md NewFolder</code></td></tr>
+        <tr><td><code>rd</code></td><td>Удалить пустую папку</td><td><code>rd NewFolder</code></td></tr>
+        <tr><td><code>copy</code></td><td>Копировать файлы</td><td><code>copy a.txt b.txt</code></td></tr>
+        <tr><td><code>move</code></td><td>Переместить</td><td><code>move a.txt C:\New\</code></td></tr>
+        <tr><td><code>del</code></td><td>Удалить файлы</td><td><code>del file.txt</code></td></tr>
+        <tr><td><code>xcopy</code></td><td>Копирование с структурой</td><td><code>xcopy C:\Src D:\Dest /s /e</code></td></tr>
+        <tr><td><code>robocopy</code></td><td>Зеркальное копирование</td><td><code>robocopy C:\Src D:\Dest /mir</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="cmd-users"><div class="container">
+      <div class="section-tag">// cmd · пользователи и права</div>
+      <h2>Пользователи и безопасность</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>net user</code></td><td>Учётные записи</td><td><code>net user UserName /add</code></td></tr>
+        <tr><td><code>whoami</code></td><td>Текущий пользователь</td><td><code>whoami</code></td></tr>
+        <tr><td><code>runas</code></td><td>Запуск от имени другого</td><td><code>runas /user:administrator cmd</code></td></tr>
+        <tr><td><code>sfc</code></td><td>Проверка системных файлов</td><td><code>sfc /scannow</code></td></tr>
+        <tr><td><code>icacls</code></td><td>Права доступа к файлам</td><td><code>icacls file.txt /grant UserName:F</code></td></tr>
+        <tr><td><code>attrib</code></td><td>Атрибуты файлов</td><td><code>attrib +r file.txt</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="cmd-diag"><div class="container">
+      <div class="section-tag">// cmd · диагностика и скриптинг</div>
+      <h2>Диагностика и скриптинг (.bat)</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>chkdsk</code></td><td>Проверка диска</td><td><code>chkdsk C: /f</code></td></tr>
+        <tr><td><code>for</code></td><td>Цикл по набору</td><td><code>for %i in (1 2 3) do echo %i</code></td></tr>
+        <tr><td><code>if</code></td><td>Условие</td><td><code>if exist file.txt echo OK</code></td></tr>
+        <tr><td><code>goto</code></td><td>Переход к метке</td><td><code>goto :start</code></td></tr>
+        <tr><td><code>call</code></td><td>Вызов скрипта</td><td><code>call script.bat</code></td></tr>
+      </table>
+      <div class="callout warn"><strong>Ловушка собеса</strong><p>Путают CMD, PowerShell и bash. «Команда Windows» = CMD/PowerShell, не <code>ls</code>/<code>cat</code>/<code>grep</code> (это bash/Linux). <code>ls</code> в CMD <strong>не работает</strong> — нужен <code>dir</code>.</p></div>
+    </div></section>
+  </div>
+
+  <!-- ============ GIT ============ -->
+  <div class="panel" id="panel-git">
+    <section id="git-chto"><div class="container">
+      <div class="section-tag">// git · что это</div>
+      <h2>Что такое Git — коротко</h2>
+      <p class="lead">Git сохраняет «снимки» кода во времени: откатываешься, не теряешь работу, делишься кодом.</p>
+      <table><tr><th>Термин</th><th>Что значит</th></tr>
+        <tr><td><code>Репозиторий</code></td><td>Папка проекта, где Git отслеживает изменения (скрыто в <code>.git/</code>).</td></tr>
+        <tr><td><code>Коммит</code></td><td>«Снимок» кода в момент времени, с сообщением.</td></tr>
+        <tr><td><code>Ветка</code></td><td>Параллельная линия разработки. <code>main</code> — основная.</td></tr>
+        <tr><td><code>HEAD</code></td><td>Указатель «где мы сейчас» (на текущий коммит/ветку).</td></tr>
+        <tr><td><code>origin/main</code></td><td>Ветка <code>main</code> на удалённом сервере (<code>origin</code>).</td></tr>
+      </table>
+      <div class="callout info"><strong>Аналогия с продажами</strong><p>Коммиты = протоколы встречи, ветки = сценарии сделки, удалённый репо = общая CRM.</p></div>
+    </div></section>
+
+    <section id="git-setup"><div class="container">
+      <div class="section-tag">// git · первый раз</div>
+      <h2>Установка и настройка</h2>
+      <p class="lead">Настраивается <strong>один раз</strong>.</p>
+      <div class="code-block"><pre>git --version          <span class="code-comment"># проверить установку</span>
+git config --global user.name "Ekaterina Klochkova"
+git config --global user.email "you@email.com"
+git config --global init.defaultBranch main</pre><button class="copy-btn">Копировать</button></div>
+    </div></section>
+
+    <section id="git-cikl"><div class="container">
+      <div class="section-tag">// git · базовый цикл</div>
+      <h2>Базовый цикл — 90% работы</h2>
+      <div class="code-block"><pre>git init               <span class="code-comment"># сделать папку проектом Git (один раз)</span>
+git status             <span class="code-comment"># что изменилось (компас)</span>
+git add .              <span class="code-comment"># добавить изменения в staging</span>
+git commit -m "Сообщение"   <span class="code-comment"># зафиксировать снимок</span>
+git log --oneline      <span class="code-comment"># история (выйти: q)</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>Частая ошибка</strong><p>Между изменением и коммитом <strong>обязательно</strong> <code>git add</code>. Без него изменения не попадут в коммит.</p></div>
+    </div></section>
+
+    <section id="git-diff"><div class="container">
+      <div class="section-tag">// git · смотреть изменения</div>
+      <h2>git diff — что именно поменялось</h2>
+      <div class="code-block"><pre>git diff               <span class="code-comment"># изменения, ещё не в staging</span>
+git diff --staged      <span class="code-comment"># то, что уже add-нуто, но не закоммичено</span>
+git diff HEAD          <span class="code-comment"># все изменения vs последний коммит</span>
+git diff main feature  <span class="code-comment"># разница между двумя ветками</span></pre><button class="copy-btn">Копировать</button></div>
+      <p><code>diff</code> показывает изменения построчно: <code>-</code> (красным) — удалено, <code>+</code> (зелёным) — добавлено.</p>
+    </div></section>
+
+    <section id="git-github"><div class="container">
+      <div class="section-tag">// git · github</div>
+      <h2>Выложить код на GitHub</h2>
+      <div class="code-block"><pre>git remote add origin https://github.com/твой-логин/проект.git
+git branch -M main
+git push -u origin main     <span class="code-comment"># первый раз</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="code-block"><pre>git clone https://github.com/твой-логин/проект.git   <span class="code-comment"># скачать репо</span>
+git fetch            <span class="code-comment"># забрать изменения с сервера БЕЗ merge</span>
+git pull             <span class="code-comment"># fetch + merge (забрать и применить)</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>fetch vs pull (спросят на собесе)</strong><p><code>fetch</code> — только скачивает изменения, не трогая твои файлы. <code>pull</code> = <code>fetch</code> + сразу вливает. Если боишься конфликтов — сначала <code>fetch</code>, посмотри, потом <code>merge</code>.</p></div>
+    </div></section>
+
+    <section id="git-vetki"><div class="container">
+      <div class="section-tag">// git · ветки</div>
+      <h2>Ветки — экспериментируем без поломок</h2>
+      <div class="code-block"><pre>git branch                  <span class="code-comment"># список веток (* — текущая)</span>
+git switch -c feature-bot   <span class="code-comment"># создать И перейти</span>
+git switch main             <span class="code-comment"># вернуться</span>
+git merge feature-bot       <span class="code-comment"># влить feature в текущую</span>
+git branch -d feature-bot   <span class="code-comment"># удалить ветку</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>Ловушка</strong><p><code>merge</code> вливает <strong>туда, где ты стоишь</strong>. Сначала <code>git switch main</code>, потом <code>git merge feature</code>.</p></div>
+    </div></section>
+
+    <section id="git-stash"><div class="container">
+      <div class="section-tag">// git · stash</div>
+      <h2>git stash — спрятать изменения</h2>
+      <p class="lead">Когда надо переключиться на другую ветку, а коммитить недоделанное не хочешь.</p>
+      <div class="code-block"><pre>git stash             <span class="code-comment"># спрятать незакоммиченные изменения</span>
+git stash list        <span class="code-comment"># список «спрятанного»</span>
+git stash pop         <span class="code-comment"># вернуть последнее спрятанное</span>
+git stash drop        <span class="code-comment"># удалить последнее спрятанное</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>Когда применять</strong><p>Делаешь фичу, заказчик просит срочную правку в main → <code>git stash</code> → <code>git switch main</code> → правишь → коммитишь → <code>git switch feature</code> → <code>git stash pop</code> — продолжаешь с того же места.</p></div>
+    </div></section>
+
+    <section id="git-conflict"><div class="container">
+      <div class="section-tag">// git · конфликты</div>
+      <h2>Merge conflict — что делать</h2>
+      <p class="lead">Конфликт возникает, когда в двух ветках меняли одни и те же строки. Git не знает, чью версию оставить.</p>
+      <div class="code-block"><pre>git merge feature
+<span class="code-comment"># CONFLICT (content): Merge conflict in bot.py</span></pre><button class="copy-btn">Копировать</button></div>
+      <p>В файле появятся метки:</p>
+      <div class="code-block"><pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+твоя текущая версия (main)
+=======
+версия из feature-ветки
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</pre><button class="copy-btn">Копировать</button></div>
+      <h3>Порядок действий</h3>
+      <table><tr><th>Шаг</th><th>Команда</th></tr>
+        <tr><td>1. Открой файл, выбери нужную версию, удали метки</td><td>(в редакторе)</td></tr>
+        <tr><td>2. Проверь, что конфликта больше нет</td><td><code>git status</code></td></tr>
+        <tr><td>3. Добавь разрешённый файл</td><td><code>git add bot.py</code></td></tr>
+        <tr><td>4. Заверши merge</td><td><code>git commit -m "merge feature, resolve conflict"</code></td></tr>
+      </table>
+      <div class="callout warn"><strong>Если передумала merge-ить</strong><p><code>git merge --abort</code> — откатиться к состоянию до merge.</p></div>
+    </div></section>
+
+    <section id="git-otkat"><div class="container">
+      <div class="section-tag">// git · откаты</div>
+      <h2>Ошиблась / передумала</h2>
+      <div class="code-block"><pre>git restore bot.py              <span class="code-comment"># отменить изменения в файле</span>
+git restore --staged bot.py      <span class="code-comment"># убрать из staging</span>
+git commit --amend -m "Новое"    <span class="code-comment"># поправить последний коммит</span>
+git reset --soft HEAD~1          <span class="code-comment"># отменить коммит, сохранив изменения</span>
+git reset --hard HEAD~1          <span class="code-comment"># ОПАСНО: стереть изменения</span>
+git revert HEAD                  <span class="code-comment"># безопасный откат (новый коммит)</span></pre><button class="copy-btn">Копировать</button></div>
+      <table><tr><th>Команда</th><th>Когда</th></tr>
+        <tr><td><code>restore</code></td><td>Файлы, ещё не закоммиченные.</td></tr>
+        <tr><td><code>reset</code></td><td><code>--soft</code> = аккуратно, <code>--hard</code> = жёстко.</td></tr>
+        <tr><td><code>revert</code></td><td>Создаёт коммит-откат. Безопасно для кода на GitHub.</td></tr>
+      </table>
+      <div class="callout warn"><strong>Главное правило</strong><p>Никогда не <code>reset --hard</code> на коде, уже отправленном на GitHub и используемом другими.</p></div>
+    </div></section>
+
+    <section id="git-ignore"><div class="container">
+      <div class="section-tag">// git · .gitignore</div>
+      <h2>.gitignore — что НЕ попадает в репозиторий</h2>
+      <div class="code-block"><pre><span class="code-comment"># Секреты (КРИТИЧНО — никогда не коммить токены!)</span>
+.env
+*.env
+
+<span class="code-comment"># Виртуальное окружение Python</span>
+venv/
+.venv/
+
+<span class="code-comment"># Кэш/временное</span>
+__pycache__/
+*.pyc
+.DS_Store</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>Секреты — критично</strong><p>Закоммишь <code>.env</code> с токеном на публичный GitHub — украдут за минуты.</p></div>
+    </div></section>
+
+    <section id="git-scenarii"><div class="container">
+      <div class="section-tag">// git · твои сценарии</div>
+      <h2>Типовые фриланс-сценарии</h2>
+      <h3>А. Выложить лендинг заказчику</h3>
+      <div class="code-block"><pre>cd my-landing
+git init
+git add .
+git commit -m "Первый коммит: лендинг-визитка"
+git remote add origin https://github.com/твой-логин/my-landing.git
+git branch -M main
+git push -u origin main</pre><button class="copy-btn">Копировать</button></div>
+      <h3>Б. Заказчик просит поменять текст</h3>
+      <div class="code-block"><pre>git status
+git add index.html
+git commit -m "Поменяла текст CTA на кнопке"
+git push</pre><button class="copy-btn">Копировать</button></div>
+      <h3>В. Вернуть как было 2 коммита назад</h3>
+      <div class="code-block"><pre>git log --oneline
+git reset --hard &lt;ID-коммита&gt;</pre><button class="copy-btn">Копировать</button></div>
+    </div></section>
+
+    <section id="git-sobes"><div class="container">
+      <div class="section-tag">// git · собеседование</div>
+      <h2>Что точно спросят</h2>
+      <table><tr><th>Вопрос</th><th>Короткий ответ</th></tr>
+        <tr><td>Чем Git от GitHub?</td><td>Git — система версий (программа), GitHub — веб-сервис. Git работает без интернета.</td></tr>
+        <tr><td>Зачем <code>add</code> перед <code>commit</code>?</td><td>Add переносит в staging; коммит фиксирует только staging.</td></tr>
+        <tr><td>Чем <code>reset</code> от <code>revert</code>?</td><td>Reset переписывает историю, revert создаёт коммит-откат. На отправленном коде — revert.</td></tr>
+        <tr><td><code>fetch</code> vs <code>pull</code>?</td><td>fetch только скачивает, pull = fetch + merge.</td></tr>
+        <tr><td>Что такое <code>HEAD</code>?</td><td>Указатель на текущий коммит/ветку.</td></tr>
+        <tr><td>Что такое merge conflict?</td><td>Когда две ветки меняли одни строки; Git не знает чью версию взять. Решаешь вручную → <code>add</code> → <code>commit</code>.</td></tr>
+        <tr><td>Что в <code>.gitignore</code>?</td><td>Секреты, кэш, venv, большие бинарники.</td></tr>
+      </table>
+    </div></section>
+  </div>
+
+  <!-- ============ BASH ============ -->
+  <div class="panel" id="panel-bash">
+    <section id="bash-intro"><div class="container">
+      <div class="section-tag">// bash · что и зачем</div>
+      <h2>bash / Git Bash — твой реальный терминал</h2>
+      <p class="lead">Ты работаешь в Git Bash (на Windows) — это bash, UNIX-оболочка. Команды ниже ты печатаешь каждый день. Это <strong>главная шпаргалка под твой стек</strong>.</p>
+      <div class="callout info"><strong>Чем bash от CMD</strong><p>bash — Linux/Mac/Git Bash, команды короткие (<code>ls</code>, <code>cat</code>, <code>grep</code>). CMD — старая Windows-консоль (<code>dir</code>, <code>type</code>). В Git Bash доступны и Linux-команды, и git.</p></div>
+    </div></section>
+
+    <section id="bash-nav"><div class="container">
+      <div class="section-tag">// bash · навигация</div>
+      <h2>Навигация и осмотр</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>pwd</code></td><td>Где я (текущая папка)</td><td><code>pwd</code></td></tr>
+        <tr><td><code>ls</code></td><td>Список файлов</td><td><code>ls</code></td></tr>
+        <tr><td><code>ls -la</code></td><td>Все файлы, включая скрытые, с деталями</td><td><code>ls -la</code></td></tr>
+        <tr><td><code>cd</code></td><td>Перейти в папку</td><td><code>cd my-project</code></td></tr>
+        <tr><td><code>cd ..</code></td><td>На уровень вверх</td><td><code>cd ..</code></td></tr>
+        <tr><td><code>cd ~</code></td><td>В домашнюю папку</td><td><code>cd ~</code></td></tr>
+        <tr><td><code>cd -</code></td><td>Назад, где была до этого</td><td><code>cd -</code></td></tr>
+        <tr><td><code>clear</code></td><td>Очистить экран</td><td><code>clear</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="bash-files"><div class="container">
+      <div class="section-tag">// bash · файлы и папки</div>
+      <h2>Файлы и папки</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>mkdir</code></td><td>Создать папку</td><td><code>mkdir new-project</code></td></tr>
+        <tr><td><code>touch</code></td><td>Создать пустой файл</td><td><code>touch app.py</code></td></tr>
+        <tr><td><code>cp</code></td><td>Копировать</td><td><code>cp a.txt b.txt</code></td></tr>
+        <tr><td><code>cp -r</code></td><td>Копировать папку рекурсивно</td><td><code>cp -r folder folder-copy</code></td></tr>
+        <tr><td><code>mv</code></td><td>Переместить/переименовать</td><td><code>mv old.txt new.txt</code></td></tr>
+        <tr><td><code>rm</code></td><td>Удалить файл</td><td><code>rm file.txt</code></td></tr>
+        <tr><td><code>rm -r</code></td><td>Удалить папку со всем внутри</td><td><code>rm -r old-folder</code></td></tr>
+        <tr><td><code>rm -rf</code></td><td>Удалить без подтверждения (ОСТОРОЖНО)</td><td><code>rm -rf node_modules</code></td></tr>
+      </table>
+      <div class="callout warn"><strong>rm -rf — не прощает</strong><p>Удаляет без корзины. Никогда не <code>rm -rf /</code> — сотрёт систему. Дважды проверяй путь.</p></div>
+    </div></section>
+
+    <section id="bash-read"><div class="container">
+      <div class="section-tag">// bash · чтение и поиск</div>
+      <h2>Читать файлы и искать</h2>
+      <table><tr><th>Команда</th><th>Что делает</th><th>Пример</th></tr>
+        <tr><td><code>cat</code></td><td>Показать содержимое файла</td><td><code>cat README.md</code></td></tr>
+        <tr><td><code>less</code></td><td>Постранично (выйти: <code>q</code>)</td><td><code>less bigfile.log</code></td></tr>
+        <tr><td><code>head -n 20</code></td><td>Первые 20 строк</td><td><code>head -n 20 file.py</code></td></tr>
+        <tr><td><code>tail -n 20</code></td><td>Последние 20 строк</td><td><code>tail -n 20 log.txt</code></td></tr>
+        <tr><td><code>tail -f</code></td><td>Следить за файлом в реальном времени</td><td><code>tail -f log.txt</code></td></tr>
+        <tr><td><code>grep</code></td><td>Поиск текста в файле/выводе</td><td><code>grep "error" log.txt</code></td></tr>
+        <tr><td><code>grep -i</code></td><td>Поиск без учёта регистра</td><td><code>grep -i "todo" app.py</code></td></tr>
+        <tr><td><code>grep -r</code></td><td>Поиск по всем файлам рекурсивно</td><td><code>grep -r "apikey" .</code></td></tr>
+        <tr><td><code>find</code></td><td>Найти файлы по имени</td><td><code>find . -name "*.py"</code></td></tr>
+        <tr><td><code>which</code></td><td>Где лежит команда</td><td><code>which python</code></td></tr>
+      </table>
+    </div></section>
+
+    <section id="bash-pipe"><div class="container">
+      <div class="section-tag">// bash · пайпы и перенаправление</div>
+      <h2>Пайпы и перенаправление — база</h2>
+      <div class="code-block"><pre>command | grep "text"     <span class="code-comment"># | передаёт вывод одной команды в другую</span>
+command &gt; file.txt         <span class="code-comment"># &gt; записать вывод в файл (перезапишет)</span>
+command &gt;&gt; file.txt        <span class="code-comment"># &gt;&gt; дописать в конец файла</span>
+command &lt; file.txt         <span class="code-comment"># &lt; взять ввод из файла</span>
+command 2&gt; errors.txt      <span class="code-comment"># 2&gt; записать только ошибки</span></pre><button class="copy-btn">Копировать</button></div>
+      <h3>Примеры из жизни</h3>
+      <div class="code-block"><pre><span class="code-comment"># Сколько .py файлов в проекте:</span>
+find . -name "*.py" | wc -l
+
+<span class="code-comment"># Сохранить список установленных пакетов:</span>
+pip freeze &gt; requirements.txt
+
+<span class="code-comment"># Найти все TODO в коде и записать в файл:</span>
+grep -r "TODO" . &gt; todos.txt
+
+<span class="code-comment"># Показать только строки с ошибкой из лога:</span>
+cat app.log | grep "ERROR" | head -n 10</pre><button class="copy-btn">Копировать</button></div>
+    </div></section>
+
+    <section id="bash-misc"><div class="container">
+      <div class="section-tag">// bash · прочее</div>
+      <h2>Полезное</h2>
+      <table><tr><th>Команда</th><th>Что делает</th></tr>
+        <tr><td><code>echo $HOME</code></td><td>Показать домашнюю папку</td></tr>
+        <tr><td><code>history</code></td><td>История команд</td></tr>
+        <tr><td><code>chmod +x script.sh</code></td><td>Сделать скрипт исполняемым</td></tr>
+        <tr><td><code>export VAR=value</code></td><td>Задать переменную окружения</td></tr>
+        <tr><td><code>alias ll='ls -la'</code></td><td>Создать короткое имя команды</td></tr>
+        <tr><td><code>Ctrl+C</code></td><td>Прервать текущую команду</td></tr>
+        <tr><td><code>Ctrl+L</code></td><td>Очистить экран (= clear)</td></tr>
+        <tr><td><code>Tab</code></td><td>Автодополнение пути/команды</td></tr>
+        <tr><td><code>↑</code> / <code>↓</code></td><td>Листать историю команд</td></tr>
+      </table>
+      <div class="callout ok"><strong>Главные горячие клавиши</strong><p><code>Tab</code> (автодополнение) и <code>↑</code> (предыдущая команда) экономят 80% набора. Приучи себя к ним сразу.</p></div>
+    </div></section>
+  </div>
+
+  <!-- ============ POWERSHELL ============ -->
+  <div class="panel" id="panel-pwsh">
+    <section id="pwsh-analog"><div class="container">
+      <div class="section-tag">// powershell · аналоги</div>
+      <h2>PowerShell — аналог CMD/bash</h2>
+      <p class="lead">PowerShell — современная консоль Windows, де-факто стандарт. На Windows-собесе спросят. У многих команд есть короткие алиасы.</p>
+      <table><tr><th>Действие</th><th>CMD</th><th>PowerShell</th><th>bash</th></tr>
+        <tr><td>Список файлов</td><td><code>dir</code></td><td><code>Get-ChildItem</code> (<code>gci</code>)</td><td><code>ls</code></td></tr>
+        <tr><td>Перейти в папку</td><td><code>cd</code></td><td><code>Set-Location</code> (<code>sl</code>)</td><td><code>cd</code></td></tr>
+        <tr><td>Показать файл</td><td><code>type</code></td><td><code>Get-Content</code> (<code>gc</code>)</td><td><code>cat</code></td></tr>
+        <tr><td>Список процессов</td><td><code>tasklist</code></td><td><code>Get-Process</code> (<code>gps</code>)</td><td><code>ps</code></td></tr>
+        <tr><td>Убить процесс</td><td><code>taskkill</code></td><td><code>Stop-Process</code></td><td><code>kill</code></td></tr>
+        <tr><td>Копировать</td><td><code>copy</code></td><td><code>Copy-Item</code> (<code>cp</code>)</td><td><code>cp</code></td></tr>
+        <tr><td>Переместить</td><td><code>move</code></td><td><code>Move-Item</code> (<code>mv</code>)</td><td><code>mv</code></td></tr>
+        <tr><td>Удалить</td><td><code>del</code></td><td><code>Remove-Item</code> (<code>rm</code>)</td><td><code>rm</code></td></tr>
+        <tr><td>Создать папку</td><td><code>md</code></td><td><code>New-Item -ItemType Directory</code></td><td><code>mkdir</code></td></tr>
+        <tr><td>Поиск по тексту</td><td><code>findstr</code></td><td><code>Select-String</code></td><td><code>grep</code></td></tr>
+        <tr><td>Очистить экран</td><td><code>cls</code></td><td><code>Clear-Host</code></td><td><code>clear</code></td></tr>
+        <tr><td>Справка</td><td><code>help</code></td><td><code>Get-Help</code></td><td><code>man</code></td></tr>
+      </table>
+      <div class="callout info"><strong>Формат команд PowerShell</strong><p>Глагол-Существительное: <code>Get-Process</code>, <code>Stop-Service</code>, <code>New-Item</code>. Логично читается: «получи процессы», «останови службу». В скобках — короткие алиасы.</p></div>
+    </div></section>
+
+    <section id="pwsh-cmd"><div class="container">
+      <div class="section-tag">// powershell · часто используемое</div>
+      <h2>Что реально пригодится</h2>
+      <div class="code-block"><pre><span class="code-comment"># Узнать IP:</span>
+Get-NetIPAddress
+
+<span class="code-comment"># Запустить что-то от администратора:</span>
+Start-Process powershell -Verb RunAs
+
+<span class="code-comment"># Скачать страницу/файл (аналог curl):</span>
+Invoke-WebRequest https://example.com -OutFile page.html
+
+<span class="code-comment"># Показать переменные окружения:</span>
+Get-ChildItem Env:
+
+<span class="code-comment"># Найти процесс по имени и убить:</span>
+Get-Process chrome | Stop-Process</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>Пайпы в PowerShell</strong><p>Тоже работает <code>|</code>, но передаёт не текст, а объекты. Поэтому можно: <code>Get-Process | Where-Object {$_.CPU -gt 10}</code> — процессы, жрущие &gt;10 CPU.</p></div>
+    </div></section>
+  </div>
+
+  <!-- ============ SSH ============ -->
+  <div class="panel" id="panel-ssh">
+    <section id="ssh-keys"><div class="container">
+      <div class="section-tag">// ssh · ключи</div>
+      <h2>SSH-ключи — для GitHub и сервера</h2>
+      <p class="lead">SSH-ключ = пара файлов: приватный (у тебя, никому не давать) и публичный (кладёшь на GitHub/сервер). Вместо пароля — ключ, безопаснее.</p>
+      <div class="code-block"><pre><span class="code-comment"># 1. Создать ключ (один раз, на все проекты):</span>
+ssh-keygen -t ed25519 -C "you@email.com"
+<span class="code-comment"># Enter Enter Enter (можно без пароля на ключ)</span>
+
+<span class="code-comment"># 2. Показать публичный ключ — его копируешь:</span>
+cat ~/.ssh/id_ed25519.pub
+
+<span class="code-comment"># 3. Вставить на GitHub: Settings → SSH and GPG keys → New SSH key</span>
+
+<span class="code-comment"># 4. Проверить связь с GitHub:</span>
+ssh -T git@github.com</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>Никогда не показывай</strong><p>Приватный ключ — <code>~/.ssh/id_ed25519</code> (БЕЗ <code>.pub</code>). Публичный — <code>id_ed25519.pub</code> — можно и нужно раздавать.</p></div>
+    </div></section>
+
+    <section id="ssh-server"><div class="container">
+      <div class="section-tag">// ssh · сервер</div>
+      <h2>Подключение к серверу и копирование</h2>
+      <div class="code-block"><pre><span class="code-comment"># Подключиться к серверу:</span>
+ssh user@192.168.1.10
+ssh root@my-server.com
+
+<span class="code-comment"># Нестандартный порт:</span>
+ssh -p 2222 user@host
+
+<span class="code-comment"># Скопировать файл на сервер (scp):</span>
+scp app.py user@server:/home/user/
+
+<span class="code-comment"># Скопировать папку с сервера к себе:</span>
+scp -r user@server:/var/log ./my-logs
+
+<span class="code-comment"># Синхронизировать папку (rsync, умнее scp):</span>
+rsync -avz ./project/ user@server:/home/user/project/</pre><button class="copy-btn">Копировать</button></div>
+    </div></section>
+
+    <section id="ssh-deploy"><div class="container">
+      <div class="section-tag">// ssh · деплой</div>
+      <h2>Деплой — простая схема</h2>
+      <p class="lead">Как выложить своего Telegram-бота/FastAPI на сервер (твоя красная зона).</p>
+      <div class="code-block"><pre><span class="code-comment"># 1. Подключиться к серверу</span>
+ssh user@server
+
+<span class="code-comment"># 2. На сервере: поставить Python, склонировать проект</span>
+git clone https://github.com/твой-логин/my-bot.git
+cd my-bot
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+<span class="code-comment"># 3. Запустить бота (чтобы работал после закрытия терминала):</span>
+nohup python bot.py &gt; bot.log 2&gt;&amp;1 &amp;
+
+<span class="code-comment"># или FastAPI:</span>
+nohup uvicorn main:app --host 0.0.0.0 --port 8000 &gt; api.log 2&gt;&amp;1 &amp;</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>nohup ... &amp;</strong><p><code>nohup</code> = «не убивать процесс при закрытии терминала», <code>&amp;</code> = запустить в фоне. Минимум для старта; для продакшна потом берут systemd или tmux/screen.</p></div>
+    </div></section>
+  </div>
+
+  <!-- ============ PYTHON ============ -->
+  <div class="panel" id="panel-py">
+    <section id="py-venv"><div class="container">
+      <div class="section-tag">// python · окружение</div>
+      <h2>Виртуальное окружение (venv)</h2>
+      <p class="lead">Изолирует пакеты проекта, чтобы они не мешали другим проектам. <strong>Делается на каждый проект.</strong></p>
+      <div class="code-block"><pre><span class="code-comment"># Создать окружение (один раз на проект):</span>
+python -m venv venv
+
+<span class="code-comment"># Активировать — в Git Bash / Linux / Mac:</span>
+source venv/bin/activate
+
+<span class="code-comment"># Активировать — в Windows CMD / PowerShell:</span>
+venv\Scripts\activate
+
+<span class="code-comment"># Выйти из окружения:</span>
+deactivate</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>Признак активации</strong><p>Слева в строке появится <code>(venv)</code>. Пока она есть — <code>pip install</code> ставит пакеты только в этот проект. <code>venv/</code> — в <code>.gitignore</code>, его не коммитят.</p></div>
+    </div></section>
+
+    <section id="py-pip"><div class="container">
+      <div class="section-tag">// python · пакеты (pip)</div>
+      <h2>Установка пакетов</h2>
+      <div class="code-block"><pre>pip install fastapi          <span class="code-comment"># поставить пакет</span>
+pip install -r requirements.txt   <span class="code-comment"># поставить все зависимости проекта</span>
+pip list                     <span class="code-comment"># что установлено</span>
+pip freeze &gt; requirements.txt    <span class="code-comment"># сохранить список зависимостей</span>
+pip uninstall fastapi        <span class="code-comment"># удалить пакет</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>requirements.txt</strong><p>Файл со списком зависимостей. Заказчик/сервер делает <code>pip install -r requirements.txt</code> — и получает те же пакеты, что у тебя. Обязательно коммить.</p></div>
+    </div></section>
+
+    <section id="py-run"><div class="container">
+      <div class="section-tag">// python · запуск</div>
+      <h2>Запуск скриптов и серверов</h2>
+      <div class="code-block"><pre><span class="code-comment"># Запустить скрипт:</span>
+python bot.py
+python app.py
+
+<span class="code-comment"># FastAPI (с автоперезагрузкой при изменениях):</span>
+uvicorn main:app --reload
+
+<span class="code-comment"># FastAPI на всех интерфейсах (для доступа снаружи/деплоя):</span>
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+<span class="code-comment"># Быстрый статический сервер в текущей папке (для лендинга):</span>
+python -m http.server 8000</pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout info"><strong>main:app — что значит</strong><p><code>main</code> = файл <code>main.py</code>, <code>app</code> = объект приложения (<code>app = FastAPI()</code>) внутри него. <code>--reload</code> = перезапуск при сохранении файла — удобно при разработке.</p></div>
+    </div></section>
+
+    <section id="py-env"><div class="container">
+      <div class="section-tag">// python · секреты</div>
+      <h2>Переменные окружения и секреты</h2>
+      <p class="lead">Токены и ключи не пишут в коде — их берут из окружения через <code>.env</code>.</p>
+      <div class="code-block"><pre><span class="code-comment"># Файл .env (в корне проекта, В .gitignore!):</span>
+BOT_TOKEN=123456:ABC-DEF
+API_KEY=sk-xxxx
+
+<span class="code-comment"># В коде (с библиотекой python-dotenv):</span>
+<span class="code-comment"># from dotenv import load_dotenv</span>
+<span class="code-comment"># import os</span>
+<span class="code-comment"># load_dotenv()</span>
+<span class="code-comment"># token = os.getenv("BOT_TOKEN")</span></pre><button class="copy-btn">Копировать</button></div>
+      <div class="callout warn"><strong>.env — в .gitignore ВСЕГДА</strong><p>Иначе токен бота попадёт на GitHub и его украдут. На сервере <code>.env</code> создаёшь отдельно, не заливаешь из репо.</p></div>
+    </div></section>
+
+    <section id="py-flow"><div class="container">
+      <div class="section-tag">// python · полный цикл</div>
+      <h2>Цикл нового проекта — от 0 до запуска</h2>
+      <div class="code-block"><pre>mkdir my-bot &amp;&amp; cd my-bot
+python -m venv venv
+source venv/bin/activate          <span class="code-comment"># Windows: venv\Scripts\activate</span>
+pip install aiogram python-dotenv
+pip freeze &gt; requirements.txt
+touch bot.py .env .gitignore
+<span class="code-comment"># ... пишешь bot.py, в .env — токен, в .gitignore — .env и venv/ ...</span>
+python bot.py                     <span class="code-comment"># запустить локально</span>
+git init &amp;&amp; git add . &amp;&amp; git commit -m "init bot"
+git push -u origin main           <span class="code-comment"># на GitHub</span></pre><button class="copy-btn">Копировать</button></div>
+    </div></section>
+  </div>
+
+  <footer>
+    <div class="container">Шпаргалки CMD + Git + bash + PowerShell + SSH + Python · подготовка к собеседованию · 2026</div>
+  </footer>
+
+  <button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+  <script>
+    const navData = {
+      cmd: [['Общие','#cmd-obschie'],['Сеть','#cmd-set'],['Процессы','#cmd-proc'],['Файлы','#cmd-fs'],['Юзеры','#cmd-users'],['Диагн.','#cmd-diag']],
+      git: [['Что это','#git-chto'],['Настройка','#git-setup'],['Цикл','#git-cikl'],['diff','#git-diff'],['GitHub','#git-github'],['Ветки','#git-vetki'],['stash','#git-stash'],['Конфликты','#git-conflict'],['Откаты','#git-otkat'],['.gitignore','#git-ignore'],['Сценарии','#git-scenarii'],['Собес','#git-sobes']],
+      bash: [['Введение','#bash-intro'],['Навигация','#bash-nav'],['Файлы','#bash-files'],['Чтение','#bash-read'],['Пайпы','#bash-pipe'],['Прочее','#bash-misc']],
+      pwsh: [['Аналоги','#pwsh-analog'],['Частое','#pwsh-cmd']],
+      ssh: [['Ключи','#ssh-keys'],['Сервер','#ssh-server'],['Деплой','#ssh-deploy']],
+      py: [['venv','#py-venv'],['pip','#py-pip'],['Запуск','#py-run'],['Секреты','#py-env'],['Цикл','#py-flow']]
+    };
+    const subnav = document.getElementById('subnav');
+    function renderNav(tab) {
+      subnav.innerHTML = navData[tab].map(([t,h])=>`<a href="${h}">${t}</a>`).join('');
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+      renderNav(tab);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+    renderNav('cmd');
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = btn.parentElement.querySelector('pre');
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+          btn.textContent = '✓ Скопировано'; btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 1500);
+        });
+      });
+    });
+    const topBtn = document.querySelector('.top-btn');
+    window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 600));
+  </script>
+</body>
+</html>
